@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pytesseract
+opencv-python
+pillow
+numpy
+pandas
+openpyxl
+python-multipart
