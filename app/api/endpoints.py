@@ -1,26 +1,44 @@
-from fastapi import APIRouter, UploadFile, File
-import shutil
 import os
+import uuid
+
+from fastapi import APIRouter
+from fastapi import File
+from fastapi import UploadFile
+
 from app.core.ocr_engine import extract_text
-from app.schemas import OCRResponse  # Import the new schema
 
 router = APIRouter()
 
+UPLOAD_DIR = "app/static/uploads"
+
+os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+
 @router.post("/extract")
-async def extract_text(file: UploadFile = File(...)):
-    # 1. Perform your OCR logic here
-    # Example: text = perform_ocr(file)
-    
-    # 2. Return the data as a dictionary
+async def extract_text_endpoint(file: UploadFile = File(...)):
+
+    filename = f"{uuid.uuid4()}_{file.filename}"
+
+    path = os.path.join(UPLOAD_DIR, filename)
+
+    # Save uploaded file
+    with open(path, "wb") as buffer:
+        buffer.write(await file.read())
+
+    print("=" * 60)
+    print("Processing:", filename)
+
+    # OCR
+    text = extract_text(path)
+
+    print(text)
+    print("=" * 60)
+
+    # Delete uploaded image
+    if os.path.exists(path):
+        os.remove(path)
+
     return {
-        "title": "Certificate of Achievement",
-        "recipient": "Jane Doe",
-        "date": "27.03.2023",
-        "organization": "The Reed Company"
+        "filename": file.filename,
+        "extracted_text": text
     }
-    
-    # Clean up the temporary file
-    if os.path.exists(file_path):
-        os.remove(file_path)
-        
-    return {"filename": file.filename, "extracted_text": extracted_text}

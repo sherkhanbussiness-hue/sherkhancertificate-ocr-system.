@@ -7,13 +7,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Updated path: relative to index.html within the static folder -->
-    <link rel="stylesheet" href="style.css">
+    <!-- Updated path to include /static/ for FastAPI mapping -->
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
- 
+
     <div class="terminal">
- 
+
         <header class="terminal__header">
             <div class="terminal__brand">
                 <span class="terminal__mark"></span>
@@ -24,20 +24,20 @@
                 <span id="statusText">Ready</span>
             </div>
         </header>
- 
+
         <main class="terminal__body">
             <h1>Certificate Processor</h1>
             <p class="lede">Drop a certificate image or PDF below. It's scanned, cleaned up, and read field by field.</p>
- 
+
             <form id="uploadForm">
                 <label for="fileInput" class="dropzone" id="dropzone">
                     <span class="tick tick--tl"></span>
                     <span class="tick tick--tr"></span>
                     <span class="tick tick--bl"></span>
                     <span class="tick tick--br"></span>
- 
+
                     <div class="dropzone__scan" id="scanBar" aria-hidden="true"></div>
- 
+
                     <div class="dropzone__empty" id="dropzoneEmpty">
                         <svg class="dropzone__icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
                             <path d="M24 6v24M24 6l-8 8M24 6l8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -46,7 +46,7 @@
                         <p class="dropzone__title">Drag a certificate here</p>
                         <p class="dropzone__hint">or click to browse &middot; JPG, PNG, or PDF</p>
                     </div>
- 
+
                     <div class="dropzone__filled" id="dropzoneFilled">
                         <img id="preview" alt="Selected certificate preview">
                         <div class="dropzone__meta">
@@ -56,14 +56,14 @@
                     </div>
                 </label>
                 <input type="file" id="fileInput" name="file" accept="image/*,.pdf" hidden>
- 
+
                 <button type="submit" id="uploadBtn" class="submit-btn" disabled>
                     <span id="submitLabel">Extract Text</span>
                 </button>
             </form>
- 
+
             <p id="errorMsg" class="error-msg" role="alert"></p>
- 
+
             <section class="log" id="log" hidden aria-live="polite">
                 <div class="log__header">
                     <span class="log__title">Extraction Log</span>
@@ -72,14 +72,14 @@
                 <div class="log__body" id="logBody"></div>
             </section>
         </main>
- 
+
         <footer class="terminal__footer">
             <span>Certificate OCR System</span>
             <span id="clock"></span>
         </footer>
     </div>
- 
-    <!-- Updated path: relative to index.html within the static folder -->
-    <script src="script.js"></script>
+
+    <!-- Updated path to include /static/ for FastAPI mapping -->
+    <script src="/static/script.js"></script>
 </body>
 </html>
